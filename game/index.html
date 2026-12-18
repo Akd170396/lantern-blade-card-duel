@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern &amp; Blade — a duelling card game</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="backdrop" aria-hidden="true"></div>
+  <header id="topbar">
+    <div class="brand"><span class="brand-lantern">◆</span> LANTERN <span class="brand-amp">&amp;</span> BLADE</div>
+    <div id="match-meta">First to 3 crowns · or break the Keeper's lantern</div>
+    <div class="top-actions">
+      <button id="help-btn" type="button">? How to play</button>
+      <button id="sound-btn" type="button">♪ Sound on</button>
+      <button id="restart-btn" type="button">↻ New duel</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="opponent-row" class="duellist">
+      <div class="portrait keeper-portrait" aria-hidden="true"><div class="hood"></div><div class="keeper-eye"></div></div>
+      <div class="duellist-info">
+        <div class="duellist-name">THE KEEPER <span class="intent" id="keeper-intent">watching your hand…</span></div>
+        <div class="life-line"><span class="life-label">Lantern</span><div class="life-bar"><div id="keeper-life-fill"></div></div><strong id="keeper-life">24</strong></div>
+        <div class="crowns" id="keeper-crowns" aria-label="Keeper crowns"></div>
+      </div>
+      <div id="keeper-hand" class="hand hand-back" aria-label="Keeper hand"></div>
+      <div class="deck-pile" id="keeper-deck"><span>DECK</span><strong>18</strong></div>
+    </section>
+
+    <section id="lanes" aria-label="Three lanes"></section>
+
+    <section id="player-row" class="duellist">
+      <div class="portrait player-portrait" aria-hidden="true"><div class="hood"></div><div class="player-eye"></div></div>
+      <div class="duellist-info">
+        <div class="duellist-name">YOU <span class="intent" id="player-hint">pick a card, then a lane</span></div>
+        <div class="life-line"><span class="life-label">Lantern</span><div class="life-bar player"><div id="player-life-fill"></div></div><strong id="player-life">24</strong></div>
+        <div class="crowns" id="player-crowns" aria-label="Your crowns"></div>
+      </div>
+      <div id="energy" aria-label="Energy"></div>
+      <button id="end-turn" type="button">End turn<br><small>Enter ↵</small></button>
+    </section>
+
+    <section id="hand-wrap">
+      <div id="player-hand" class="hand" aria-label="Your hand"></div>
+      <div class="deck-pile" id="player-deck"><span>DECK</span><strong>18</strong></div>
+    </section>
+  </main>
+
+  <div id="banner" class="hidden" role="status"></div>
+  <div id="toast" class="hidden" role="status"></div>
+
+  <section id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-kicker">A DUELLING CARD GAME IN THREE LANES</div>
+      <h1>Lantern<br><span>&amp; Blade</span></h1>
+      <p class="title-sub">Outplay <strong>the Keeper</strong> across the Ember, Tide and Thorn lanes.
+      Win a lane to burn their lantern. Win two lanes to take the round's crown.
+      First to <strong>3 crowns</strong> — or snuff their light to zero.</p>
+      <div id="title-fan" aria-hidden="true"></div>
+      <div class="title-rules">
+        <div><b>1–5</b><span>select a card</span></div>
+        <div><b>Q · W · E</b><span>play to a lane</span></div>
+        <div><b>Enter</b><span>end your turn</span></div>
+        <div><b>Mouse</b><span>click card → lane</span></div>
+      </div>
+      <button id="start-btn" type="button">⚔ &nbsp;Begin the duel</button>
+      <p class="title-foot">Matching a card's suit to its lane grants <b>+2 power</b> · abilities chain · the Keeper telegraphs its plan</p>
+    </div>
+  </section>
+
+  <section id="end-screen" class="overlay hidden">
+    <div class="title-card end-card">
+      <div class="title-kicker" id="end-kicker">THE DUEL IS DONE</div>
+      <h1 id="end-title">Victory</h1>
+      <p class="title-sub" id="end-sub"></p>
+      <div id="end-stats"></div>
+      <button id="again-btn" type="button">↻ &nbsp;Duel again</button>
+      <p class="title-foot">Press <b>R</b> for a rematch · <b>Space</b> to return to the title</p>
+    </div>
+  </section>
+
+  <section id="help-screen" class="overlay hidden">
+    <div class="title-card help-card">
+      <div class="title-kicker">HOW TO PLAY</div>
+      <h2>Three lanes. One lantern each.</h2>
+      <ul>
+        <li><b>Energy</b> — you gain more each round (3, 4, 5…). Cards cost the gem in their corner.</li>
+        <li><b>Lanes</b> — Ember ◆, Tide ● and Thorn ▲. A card played to its own suit's lane gains <b>+2 power</b>.</li>
+        <li><b>Resolution</b> — after you end your turn the Keeper plays, then each lane compares power. The winner burns the loser's lantern for the difference (max 6).</li>
+        <li><b>Crowns</b> — win at least two lanes in a round to take its crown. First to 3 crowns wins; so does reducing a lantern to 0.</li>
+        <li><b>Abilities</b> — Surge, Guard, Drain, Spark and Echo bend the maths. Read the Keeper's intent line: it hints where it will strike.</li>
+        <li><b>Keys</b> — 1–5 select · Q/W/E play to Ember/Tide/Thorn · Enter end turn · H help · M mute · R restart.</li>
+      </ul>
+      <button id="help-close" type="button">Back to the table</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
